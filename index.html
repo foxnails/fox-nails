@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fox Nails — переход на сайт</title>
+  <style>
+    body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#faf6f2;color:#3a2a1f}
+    .box{text-align:center;padding:2rem}
+    a{color:#b86a3a}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <p>Переход на сайт Fox Nails…</p>
+    <p id="fallback" style="display:none">Если не перешло автоматически — <a id="link" href="#">нажмите сюда</a>.</p>
+  </div>
+  <script>
+    fetch('./target.txt', {cache:'no-store'})
+      .then(r=>r.text())
+      .then(u=>{
+        u = (u||'').trim();
+        if(!u){throw new Error('empty');}
+        var a=document.getElementById('link'); a.href=u; a.textContent=u;
+        document.getElementById('fallback').style.display='block';
+        window.location.replace(u);
+      })
+      .catch(()=>{ document.querySelector('.box p').textContent='Сайт временно недоступен. Попробуйте позже.'; });
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=./target.txt">
+  </noscript>
+</body>
+</html>
