@@ -1,34 +1,490 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fox Nails — переход на сайт</title>
-  <style>
-    body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#faf6f2;color:#3a2a1f}
-    .box{text-align:center;padding:2rem}
-    a{color:#b86a3a}
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fox Nails — студия маникюра Ксении</title>
+  <meta name="description" content="Бережный маникюр, укрепление гелем и авторский дизайн в тёплой студии Fox Nails. Москва, Большая Очаковская улица. Запись по телефону." />
+  <meta name="theme-color" content="#481F17" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fox Nails — студия маникюра Ксении" />
+  <meta property="og:description" content="Бережный маникюр, укрепление гелем и авторский дизайн в тёплой студии Fox Nails. Москва, Большая Очаковская улица. Запись по телефону." />
+  <link rel="icon" href="assets/media/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <div class="box">
-    <p>Переход на сайт Fox Nails…</p>
-    <p id="fallback" style="display:none">Если не перешло автоматически — <a id="link" href="#">нажмите сюда</a>.</p>
+
+  <!-- МГНОВЕННЫЙ ОСЕННИЙ ФОН С ЛИСОЙ -->
+  <div class="forest-bg-layer" aria-hidden="true">
+    <img class="forest-bg-fox" src="assets/media/fox-autumn.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high" />
+    <div class="forest-bg-veil"></div>
   </div>
-  <script>
-    fetch('./target.txt', {cache:'no-store'})
-      .then(r=>r.text())
-      .then(u=>{
-        u = (u||'').trim();
-        if(!u){throw new Error('empty');}
-        var a=document.getElementById('link'); a.href=u; a.textContent=u;
-        document.getElementById('fallback').style.display='block';
-        window.location.replace(u);
-      })
-      .catch(()=>{ document.querySelector('.box p').textContent='Сайт временно недоступен. Попробуйте позже.'; });
-  </script>
-  <noscript>
-    <meta http-equiv="refresh" content="0; url=./target.txt">
-  </noscript>
+
+  <!-- ПАДАЮЩИЕ ЛИСТЬЯ -->
+  <div class="falling-leaves" id="fallingLeaves" aria-hidden="true"></div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="fox-logo-svg" viewBox="0 0 200 200">
+      <path fill="#D46F2F" d="M84 23 C91 29, 98 37, 102 44 C107 39, 113 35, 116 33 C117 41, 116 49, 115 55 C121 63, 127 72, 134 74 C138 75, 141 75, 141 77 C141 81, 131 87, 118 89 C112 90, 110 93, 111 98 C113 104, 128 109, 140 122 C156 139, 159 162, 145 178 C130 194, 101 196, 78 189 C66 185, 58 179, 53 181 C51 174, 51 163, 60 154 C69 146, 80 146, 85 148 C85 140, 82 132, 76 123 C69 112, 65 98, 68 83 C70 74, 74 66, 78 60 C79 47, 81 33, 84 23 Z"/>
+      <path fill="#FFFFFF" d="M86 35 C90 40, 94 46, 97 52 C92 55, 88 59, 85 63 C84 53, 85 43, 86 35 Z"/>
+      <path fill="#FFFFFF" d="M134 79 C125 80, 117 75, 107 73 C95 71, 80 77, 69 94 C72 86, 80 83, 86 84 C81 91, 79 101, 81 112 C84 126, 91 139, 95 151 C97 139, 99 125, 103 114 C105 117, 106 121, 107 125 C109 114, 104 103, 105 94 C106 87, 113 85, 120 84 C127 83, 133 81, 134 79 Z"/>
+      <path fill="#FFFFFF" d="M54 179 C53 171, 56 161, 64 155 C74 149, 86 151, 98 158 C92 158, 86 160, 82 162 C90 168, 99 178, 112 183 C95 186, 76 184, 62 178 C58 176, 56 177, 54 179 Z"/>
+      <path fill="#FFFFFF" d="M108 154 C113 145, 122 138, 132 138 C126 144, 118 152, 108 154 Z"/>
+    </symbol>
+    <symbol id="wave-pattern" viewBox="0 0 300 60" preserveAspectRatio="none">
+      <path d="M0,30 C50,5 100,55 150,30 C200,5 250,55 300,30 L300,60 L0,60 Z"></path>
+    </symbol>
+  </svg>
+
+  <!-- ШАПКА -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo">
+          <svg width="28" height="28" aria-hidden="true"><use href="#fox-logo-svg"></use></svg>
+        </span>
+        <span class="brand-name">Fox <span>Nails</span></span>
+      </a>
+      <div class="header-right">
+        <nav class="desktop-nav" aria-label="Основная навигация">
+          <a href="#works" data-section="works">Работы</a>
+          <a href="#price" data-section="price">Прайс</a>
+          <a href="#reviews" data-section="reviews">Отзывы</a>
+          <a href="#places" data-section="places">Близко</a>
+          <a href="#master" class="nav-cta" data-section="master">Мастер</a>
+        </nav>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Сменить тему">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero reveal">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-badge">FOX NAILS • ЭСТЕТИКА</div>
+            <h1>Идеальные ногти, к которым хочется <span>возвращаться</span></h1>
+            <p>Бережная работа с кутикулой, тонкое прочное покрытие и тёплая атмосфера. Забота о красоте ваших рук в каждой детали.</p>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-fox-emblem">
+              <svg aria-hidden="true"><use href="#fox-logo-svg"></use></svg>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="tel:+79267435819" class="btn btn-accent">Позвонить Ксении</a>
+            <a href="#works" class="btn btn-sand">Смотреть работы</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- НАШИ РАБОТЫ -->
+    <section id="works" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Портфолио</span>
+          <div class="wave-trigger-wrap" role="button" tabindex="0" data-list="works" aria-label="Открыть список работ">
+            <div class="wave-layer-bottom" aria-hidden="true">
+              <div class="wave-svg-track">
+                <svg width="50%" height="100%" fill="#D46F2F"><use href="#wave-pattern"></use></svg>
+                <svg width="50%" height="100%" fill="#D46F2F"><use href="#wave-pattern"></use></svg>
+              </div>
+              <div class="wave-svg-track second">
+                <svg width="50%" height="100%" fill="#E8CA9E"><use href="#wave-pattern"></use></svg>
+                <svg width="50%" height="100%" fill="#E8CA9E"><use href="#wave-pattern"></use></svg>
+              </div>
+            </div>
+            <div class="wave-layer-top">
+              <h2 class="section-title">Наши работы</h2>
+              <span class="wave-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="conveyors-stack">
+        <div class="marquee-row dir-right" id="worksRow1">
+          <div class="marquee-track" id="worksTrack1"><button type="button" class="work-card" data-work-slug="01-karamelnyy-glyanec"><img class="work-card-img" src="media/works/01-karamelnyy-glyanec/1.jpg" alt="Карамельный глянец" loading="lazy" decoding="async" /><span class="work-card-title">Карамельный глянец</span></button><button type="button" class="work-card" data-work-slug="03-molochnyy-nud"><img class="work-card-img" src="media/works/03-molochnyy-nud/1.jpg" alt="Молочный нюд + фольга" loading="lazy" decoding="async" /><span class="work-card-title">Молочный нюд + фольга</span></button><button type="button" class="work-card" data-work-slug="05-osenniy-french"><img class="work-card-img" src="media/works/05-osenniy-french/1.jpg" alt="Осенний френч" loading="lazy" decoding="async" /><span class="work-card-title">Осенний френч</span></button></div>
+        </div>
+        <div class="marquee-row dir-left desktop-only-row" id="worksRow2">
+          <div class="marquee-track" id="worksTrack2"><button type="button" class="work-card" data-work-slug="05-osenniy-french"><img class="work-card-img" src="media/works/05-osenniy-french/1.jpg" alt="Осенний френч" loading="lazy" decoding="async" /><span class="work-card-title">Осенний френч</span></button><button type="button" class="work-card" data-work-slug="03-molochnyy-nud"><img class="work-card-img" src="media/works/03-molochnyy-nud/1.jpg" alt="Молочный нюд + фольга" loading="lazy" decoding="async" /><span class="work-card-title">Молочный нюд + фольга</span></button><button type="button" class="work-card" data-work-slug="01-karamelnyy-glyanec"><img class="work-card-img" src="media/works/01-karamelnyy-glyanec/1.jpg" alt="Карамельный глянец" loading="lazy" decoding="async" /><span class="work-card-title">Карамельный глянец</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРАЙС-ЛИСТ -->
+    <section id="price" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Услуги и цены</span>
+          <div class="section-title-pill">
+            <h2 class="section-title">Прайс-лист</h2>
+          </div>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card featured">
+  <div class="price-top">
+    <h3 class="price-name">Маникюр</h3>
+    <div class="price-tag">2 000 ₽</div>
+  </div>
+  <div class="price-footer">
+    <a class="btn btn-accent" href="#master">Позвонить</a>
+  </div>
+</div><div class="price-card price-addons">
+  <h3 class="price-name">Доплаты</h3>
+  <ul class="price-addon-list"><li class="price-addon-row"><span class="price-addon-name">Починка одного пальца</span><span class="price-addon-tag">+ 50 ₽</span></li><li class="price-addon-row"><span class="price-addon-name">Сложный дизайн — френч, «кошачий глаз»</span><span class="price-addon-tag">+ 500 ₽</span></li></ul>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ КЛИЕНТОВ -->
+    <section id="reviews" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Впечатления гостей</span>
+          <div class="wave-trigger-wrap" role="button" tabindex="0" data-list="reviews" aria-label="Открыть список отзывов">
+            <div class="wave-layer-bottom" aria-hidden="true">
+              <div class="wave-svg-track">
+                <svg width="50%" height="100%" fill="#D46F2F"><use href="#wave-pattern"></use></svg>
+                <svg width="50%" height="100%" fill="#D46F2F"><use href="#wave-pattern"></use></svg>
+              </div>
+              <div class="wave-svg-track second">
+                <svg width="50%" height="100%" fill="#E8CA9E"><use href="#wave-pattern"></use></svg>
+                <svg width="50%" height="100%" fill="#E8CA9E"><use href="#wave-pattern"></use></svg>
+              </div>
+            </div>
+            <div class="wave-layer-top">
+              <h2 class="section-title">Отзывы клиентов</h2>
+              <span class="wave-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="conveyors-stack">
+        <div class="marquee-row dir-left-slow" id="reviewsRow1">
+          <div class="marquee-track" id="reviewsTrack1"><button type="button" class="review-card" data-review-slug="01-mariya-k">
+  <span class="review-header">
+    <span class="review-avatar alt-1">МК</span>
+    <span class="review-author">Мария К.</span>
+  </span>
+  <span class="review-snippet">Хожу к Ксении уже полгода — это лучший маникюр в моей жизни! Покрытие держится ровно 4 недели без единой отслойки, форма всегда чёткая и очень аккуратная.</span>
+</button><button type="button" class="review-card" data-review-slug="02-darya-s">
+  <span class="review-header">
+    <span class="review-avatar alt-2">ДС</span>
+    <span class="review-author">Дарья С.</span>
+  </span>
+  <span class="review-snippet">Очень уютная студия, всё стерильно и красиво. Ксения учла все мои пожелания по длине и оттенку, сделали нежный нюд за полтора часа. Обязательно вернусь!</span>
+</button><button type="button" class="review-card" data-review-slug="03-elena-v">
+  <span class="review-header">
+    <span class="review-avatar alt-3">ЕВ</span>
+    <span class="review-author">Елена В.</span>
+  </span>
+  <span class="review-snippet">У меня очень тонкие ногти, раньше ничего не держалось больше недели. После укрепления гелем у Ксении наконец-то смогла отрастить свою длину!</span>
+</button><button type="button" class="review-card" data-review-slug="04-sofya-r">
+  <span class="review-header">
+    <span class="review-avatar ">СР</span>
+    <span class="review-author">Софья Р.</span>
+  </span>
+  <span class="review-snippet">Палитра в стиле осени — просто восторг. Очень бережная обработка кутикулы, ни единого пореза, всё максимально комфортно и приятно в общении.</span>
+</button><button type="button" class="review-card" data-review-slug="05-anastasiya-l">
+  <span class="review-header">
+    <span class="review-avatar alt-1">АЛ</span>
+    <span class="review-author">Анастасия Л.</span>
+  </span>
+  <span class="review-snippet">Делала френч перед важной съёмкой — линии получились тончайшие, ровные, как на картинке! Спасибо за внимание к деталям.</span>
+</button><button type="button" class="review-card" data-review-slug="06-viktoriya-t">
+  <span class="review-header">
+    <span class="review-avatar alt-2">ВТ</span>
+    <span class="review-author">Виктория Т.</span>
+  </span>
+  <span class="review-snippet">Записалась впервые по рекомендации подруги и ни разу не пожалела. Приятный прайс, удобная запись и идеальный результат.</span>
+</button></div>
+        </div>
+        <div class="marquee-row dir-right-slow desktop-only-row" id="reviewsRow2">
+          <div class="marquee-track" id="reviewsTrack2"><button type="button" class="review-card" data-review-slug="06-viktoriya-t">
+  <span class="review-header">
+    <span class="review-avatar alt-2">ВТ</span>
+    <span class="review-author">Виктория Т.</span>
+  </span>
+  <span class="review-snippet">Записалась впервые по рекомендации подруги и ни разу не пожалела. Приятный прайс, удобная запись и идеальный результат.</span>
+</button><button type="button" class="review-card" data-review-slug="05-anastasiya-l">
+  <span class="review-header">
+    <span class="review-avatar alt-1">АЛ</span>
+    <span class="review-author">Анастасия Л.</span>
+  </span>
+  <span class="review-snippet">Делала френч перед важной съёмкой — линии получились тончайшие, ровные, как на картинке! Спасибо за внимание к деталям.</span>
+</button><button type="button" class="review-card" data-review-slug="04-sofya-r">
+  <span class="review-header">
+    <span class="review-avatar ">СР</span>
+    <span class="review-author">Софья Р.</span>
+  </span>
+  <span class="review-snippet">Палитра в стиле осени — просто восторг. Очень бережная обработка кутикулы, ни единого пореза, всё максимально комфортно и приятно в общении.</span>
+</button><button type="button" class="review-card" data-review-slug="03-elena-v">
+  <span class="review-header">
+    <span class="review-avatar alt-3">ЕВ</span>
+    <span class="review-author">Елена В.</span>
+  </span>
+  <span class="review-snippet">У меня очень тонкие ногти, раньше ничего не держалось больше недели. После укрепления гелем у Ксении наконец-то смогла отрастить свою длину!</span>
+</button><button type="button" class="review-card" data-review-slug="02-darya-s">
+  <span class="review-header">
+    <span class="review-avatar alt-2">ДС</span>
+    <span class="review-author">Дарья С.</span>
+  </span>
+  <span class="review-snippet">Очень уютная студия, всё стерильно и красиво. Ксения учла все мои пожелания по длине и оттенку, сделали нежный нюд за полтора часа. Обязательно вернусь!</span>
+</button><button type="button" class="review-card" data-review-slug="01-mariya-k">
+  <span class="review-header">
+    <span class="review-avatar alt-1">МК</span>
+    <span class="review-author">Мария К.</span>
+  </span>
+  <span class="review-snippet">Хожу к Ксении уже полгода — это лучший маникюр в моей жизни! Покрытие держится ровно 4 недели без единой отслойки, форма всегда чёткая и очень аккуратная.</span>
+</button></div>
+        </div>
+        <div class="marquee-row dir-left desktop-only-row" id="reviewsRow3">
+          <div class="marquee-track" id="reviewsTrack3"><button type="button" class="review-card" data-review-slug="04-sofya-r">
+  <span class="review-header">
+    <span class="review-avatar ">СР</span>
+    <span class="review-author">Софья Р.</span>
+  </span>
+  <span class="review-snippet">Палитра в стиле осени — просто восторг. Очень бережная обработка кутикулы, ни единого пореза, всё максимально комфортно и приятно в общении.</span>
+</button><button type="button" class="review-card" data-review-slug="05-anastasiya-l">
+  <span class="review-header">
+    <span class="review-avatar alt-1">АЛ</span>
+    <span class="review-author">Анастасия Л.</span>
+  </span>
+  <span class="review-snippet">Делала френч перед важной съёмкой — линии получились тончайшие, ровные, как на картинке! Спасибо за внимание к деталям.</span>
+</button><button type="button" class="review-card" data-review-slug="06-viktoriya-t">
+  <span class="review-header">
+    <span class="review-avatar alt-2">ВТ</span>
+    <span class="review-author">Виктория Т.</span>
+  </span>
+  <span class="review-snippet">Записалась впервые по рекомендации подруги и ни разу не пожалела. Приятный прайс, удобная запись и идеальный результат.</span>
+</button><button type="button" class="review-card" data-review-slug="01-mariya-k">
+  <span class="review-header">
+    <span class="review-avatar alt-1">МК</span>
+    <span class="review-author">Мария К.</span>
+  </span>
+  <span class="review-snippet">Хожу к Ксении уже полгода — это лучший маникюр в моей жизни! Покрытие держится ровно 4 недели без единой отслойки, форма всегда чёткая и очень аккуратная.</span>
+</button><button type="button" class="review-card" data-review-slug="02-darya-s">
+  <span class="review-header">
+    <span class="review-avatar alt-2">ДС</span>
+    <span class="review-author">Дарья С.</span>
+  </span>
+  <span class="review-snippet">Очень уютная студия, всё стерильно и красиво. Ксения учла все мои пожелания по длине и оттенку, сделали нежный нюд за полтора часа. Обязательно вернусь!</span>
+</button><button type="button" class="review-card" data-review-slug="03-elena-v">
+  <span class="review-header">
+    <span class="review-avatar alt-3">ЕВ</span>
+    <span class="review-author">Елена В.</span>
+  </span>
+  <span class="review-snippet">У меня очень тонкие ногти, раньше ничего не держалось больше недели. После укрепления гелем у Ксении наконец-то смогла отрастить свою длину!</span>
+</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МЕТРО И УЛИЦЫ РЯДОМ -->
+    <section id="places" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Пешком по Большой Очаковской</span>
+          <div class="section-title-pill">
+            <h2 class="section-title">Метро и улицы рядом</h2>
+          </div>
+        </div>
+
+        <div class="places-grid">
+          <div class="place-card" style="--near:100%">
+  <div class="place-top">
+    <span class="place-name">Никулинская улица</span>
+    <span class="place-kind place-kind-street">Улица</span>
+  </div>
+  <span class="place-line">конец улицы</span>
+  <div class="place-meter" aria-hidden="true"><span class="place-meter-fill"></span></div>
+  <span class="place-walk">5 мин пешком</span>
+</div><div class="place-card" style="--near:60%">
+  <div class="place-top">
+    <span class="place-name">Озёрная улица</span>
+    <span class="place-kind place-kind-street">Улица</span>
+  </div>
+  <span class="place-line">параллельная улица</span>
+  <div class="place-meter" aria-hidden="true"><span class="place-meter-fill"></span></div>
+  <span class="place-walk">10 мин пешком</span>
+</div><div class="place-card" style="--near:60%">
+  <div class="place-top">
+    <span class="place-name">Улица Марии Поливановой</span>
+    <span class="place-kind place-kind-street">Улица</span>
+  </div>
+  <span class="place-line">пересекает улицу</span>
+  <div class="place-meter" aria-hidden="true"><span class="place-meter-fill"></span></div>
+  <span class="place-walk">10 мин пешком</span>
+</div><div class="place-card" style="--near:46%">
+  <div class="place-top">
+    <span class="place-name">Озёрная</span>
+    <span class="place-kind place-kind-metro">Метро</span>
+  </div>
+  <span class="place-line">Солнцевская линия</span>
+  <div class="place-meter" aria-hidden="true"><span class="place-meter-fill"></span></div>
+  <span class="place-walk">13 мин пешком</span>
+</div><div class="place-card" style="--near:43%">
+  <div class="place-top">
+    <span class="place-name">Улица Пржевальского</span>
+    <span class="place-kind place-kind-street">Улица</span>
+  </div>
+  <span class="place-line">пересекает улицу</span>
+  <div class="place-meter" aria-hidden="true"><span class="place-meter-fill"></span></div>
+  <span class="place-walk">14 мин пешком</span>
+</div><div class="place-card" style="--near:40%">
+  <div class="place-top">
+    <span class="place-name">Улица Наташи Ковшовой</span>
+    <span class="place-kind place-kind-street">Улица</span>
+  </div>
+  <span class="place-line">параллельная улица</span>
+  <div class="place-meter" aria-hidden="true"><span class="place-meter-fill"></span></div>
+  <span class="place-walk">15 мин пешком</span>
+</div><div class="place-card" style="--near:17%">
+  <div class="place-top">
+    <span class="place-name">Улица Лобачевского</span>
+    <span class="place-kind place-kind-street">Улица</span>
+  </div>
+  <span class="place-line">начало улицы</span>
+  <div class="place-meter" aria-hidden="true"><span class="place-meter-fill"></span></div>
+  <span class="place-walk">36 мин пешком</span>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МАСТЕР -->
+    <section id="master" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Мастер</span>
+          <div class="section-title-pill">
+            <h2 class="section-title">Ваш мастер</h2>
+          </div>
+        </div>
+
+        <div class="master-booking-grid">
+          <div class="master-card">
+            <div>
+              <div class="master-profile">
+                <div class="master-avatar">К</div>
+                <div>
+                  <div class="master-role">МАСТЕР МАНИКЮРА • FOX NAILS</div>
+                  <div class="master-name">Ксения</div>
+                </div>
+              </div>
+              <p class="master-bio">Бережно работаю с любым типом кутикулы, делаю тонкое и прочное покрытие без отслоек до 4 недель. Подберу оттенок под настроение и образ.</p>
+            </div>
+
+            <div class="master-contacts">
+              <div class="master-address">
+                <span class="phone-label">Адрес студии</span>
+                <span class="master-address-value">Москва, Большая Очаковская улица</span>
+              </div>
+              <div class="master-phone-box">
+                <div>
+                  <span class="phone-label">Телефон для связи</span>
+                  <a href="tel:+79267435819" class="phone-link">+7 (926) 743-58-19</a>
+                </div>
+                <div class="phone-actions">
+                  <a href="tel:+79267435819" class="phone-action-btn call-btn">Позвонить</a>
+                  <button type="button" class="phone-action-btn copy-btn" id="copyPhoneBtn">Скопировать</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="footer-pill">© 2026 Fox Nails</span>
+      <noscript>
+        <p class="empty-note">Для записи позвоните: +7 (926) 743-58-19</p>
+      </noscript>
+    </div>
+  </footer>
+
+  <!-- ПЛАВАЮЩИЙ ОСТРОВОК ДЛЯ ТЕЛЕФОНОВ -->
+  <nav class="floating-island" aria-label="Быстрая навигация">
+    <a href="#works" class="island-item" data-section="works">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <span>Работы</span>
+    </a>
+    <a href="#price" class="island-item" data-section="price">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      </svg>
+      <span>Прайс</span>
+    </a>
+    <a href="#reviews" class="island-item" data-section="reviews">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Отзывы</span>
+    </a>
+    <a href="#master" class="island-item island-cta" data-section="master">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      <span>Мастер</span>
+    </a>
+  </nav>
+
+  <!-- СЛОЙ ПОВЕРХ САЙТА: СПИСОК РАБОТ / ОТЗЫВОВ -->
+  <div class="overlay-backdrop" id="listOverlay">
+    <div class="rect-overlay-window" id="listSheet" role="dialog" aria-modal="true" aria-labelledby="listOverlayTitle">
+      <div class="sheet-handle"></div>
+      <div class="rect-overlay-head">
+        <h3 class="rect-overlay-title" id="listOverlayTitle"></h3>
+        <button type="button" class="modal-close" data-close="list" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="rect-scroll-body" id="listOverlayBody"></div>
+    </div>
+  </div>
+
+  <!-- СЛОЙ ПОВЕРХ: ДЕТАЛИ РАБОТЫ / ОТЗЫВА -->
+  <div class="overlay-backdrop detail-layer" id="infoModal">
+    <div class="modal-window" id="detailSheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <button type="button" class="modal-close floating-close" data-close="modal" aria-label="Закрыть">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- СКРЫТЫЙ ВХОД В РЕДАКТОР: пять кликов по логотипу -->
+  <div class="overlay-backdrop detail-layer" id="editorGate">
+    <div class="modal-window gate-window" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+      <button type="button" class="modal-close floating-close" data-gate="close" aria-label="Закрыть">&times;</button>
+      <form class="gate-form" id="gateForm" novalidate>
+        <h3 id="gateTitle">Редактор</h3>
+        <label class="form-label" for="gatePassword">Пароль</label>
+        <input class="form-control" type="password" id="gatePassword" name="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+        <p class="gate-error" id="gateError" role="alert"></p>
+        <button type="submit" class="btn btn-accent gate-submit">Открыть</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="application/json" id="page-data">{"labels":{"worksTitle":"Наши работы","reviewsTitle":"Отзывы клиентов","worksEmpty":"Работы скоро появятся","reviewsEmpty":"Отзывов пока нет","close":"Закрыть","copy":"Скопировать","copied":"Скопировано"},"booking":{"success":"{name}, заявка на «{service}» ({time}) отправлена. Мастер Ксения свяжется с вами в ближайшее время.","error":"Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.","defaultTime":"Утро","submit":"Отправить заявку","sending":"Отправляем…"},"master":{"phone":"+7 (926) 743-58-19","phoneHref":"tel:+79267435819"},"works":[{"slug":"01-karamelnyy-glyanec","title":"Карамельный глянец","date":"14.11.2026","description":"Чистый комбинированный маникюр с выравниванием камуфлирующей базой тёплого карамельного оттенка и глянцевым топом.","images":["media/works/01-karamelnyy-glyanec/1.jpg"]},{"slug":"02-terrakotovyy-minimalizm","title":"Терракотовый минимализм","date":"11.11.2026","description":"Укрепление жёстким гелем формы мягкий квадрат. Глубокий терракотовый оттенок в сочетании с тонкой золотой линией.","images":[]},{"slug":"03-molochnyy-nud","title":"Молочный нюд + фольга","date":"08.11.2026","description":"Полупрозрачная молочная база с воздушным акцентом из матовой потали. Носится до 4 недель без сколов.","images":["media/works/03-molochnyy-nud/1.jpg"]},{"slug":"04-espesso","title":"Глубокий эспрессо","date":"04.11.2026","description":"Стильное однотонное покрытие в тёмно-шоколадном оттенке с идеальным бликом под кутикулу.","images":[]},{"slug":"05-osenniy-french","title":"Осенний френч","date":"29.10.2026","description":"Тонкая улыбка в оттенке жжёной охры на натуральной кремовой базе. Покрытие укреплено акригелем.","images":["media/works/05-osenniy-french/1.jpg"]},{"slug":"06-satinovyy-pesok","title":"Сатиновый песок","date":"23.10.2026","description":"Бархатный матовый финиш в спокойном бежевом тоне. Мягкая архитектура и бережная обработка кутикулы.","images":[]}],"reviews":[{"slug":"01-mariya-k","name":"Мария К.","date":"15.11.2026","text":"Хожу к Ксении уже полгода — это лучший маникюр в моей жизни! Покрытие держится ровно 4 недели без единой отслойки, форма всегда чёткая и очень аккуратная.","images":[],"initials":"МК","avatarClass":"alt-1"},{"slug":"02-darya-s","name":"Дарья С.","date":"12.11.2026","text":"Очень уютная студия, всё стерильно и красиво. Ксения учла все мои пожелания по длине и оттенку, сделали нежный нюд за полтора часа. Обязательно вернусь!","images":[],"initials":"ДС","avatarClass":"alt-2"},{"slug":"03-elena-v","name":"Елена В.","date":"09.11.2026","text":"У меня очень тонкие ногти, раньше ничего не держалось больше недели. После укрепления гелем у Ксении наконец-то смогла отрастить свою длину!","images":[],"initials":"ЕВ","avatarClass":"alt-3"},{"slug":"04-sofya-r","name":"Софья Р.","date":"05.11.2026","text":"Палитра в стиле осени — просто восторг. Очень бережная обработка кутикулы, ни единого пореза, всё максимально комфортно и приятно в общении.","images":[],"initials":"СР","avatarClass":""},{"slug":"05-anastasiya-l","name":"Анастасия Л.","date":"01.11.2026","text":"Делала френч перед важной съёмкой — линии получились тончайшие, ровные, как на картинке! Спасибо за внимание к деталям.","images":[],"initials":"АЛ","avatarClass":"alt-1"},{"slug":"06-viktoriya-t","name":"Виктория Т.","date":"27.10.2026","text":"Записалась впервые по рекомендации подруги и ни разу не пожалела. Приятный прайс, удобная запись и идеальный результат.","images":[],"initials":"ВТ","avatarClass":"alt-2"}]}</script>
 </body>
 </html>
