@@ -629,7 +629,7 @@
   document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
   const navLinks = document.querySelectorAll('.island-item, .desktop-nav a');
-  const sectionIds = ['works', 'price', 'reviews', 'master'];
+  const sectionIds = ['works', 'price', 'reviews', 'places', 'master'];
   const sectionElements = sectionIds.map((id) => document.getElementById(id));
 
   function setActiveNav(id) {
