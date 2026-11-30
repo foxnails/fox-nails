@@ -234,7 +234,7 @@
   const modalBody = document.getElementById('modalBody');
 
   function syncBodyLock() {
-    const layers = [listOverlay, modalBackdrop, document.getElementById('editorGate')];
+    const layers = [listOverlay, modalBackdrop];
     document.body.style.overflow = layers.some((layer) => layer && layer.classList.contains('open')) ? 'hidden' : '';
   }
 
@@ -444,93 +444,9 @@
     });
   });
 
-  /* ---------------- Скрытый вход в редактор: пять кликов по логотипу ---------------- */
-
-  const editorGate = document.getElementById('editorGate');
-  const gateForm = document.getElementById('gateForm');
-  const gatePassword = document.getElementById('gatePassword');
-  const gateError = document.getElementById('gateError');
-  let gateClicks = 0;
-  let gateTimer = 0;
-
-  function closeGate() {
-    if (!editorGate) return;
-    editorGate.classList.remove('open');
-    if (gateError) gateError.classList.remove('is-visible');
-    if (gatePassword) gatePassword.value = '';
-    syncBodyLock();
-  }
-
-  function openGate() {
-    if (!editorGate) return;
-    editorGate.classList.add('open');
-    syncBodyLock();
-    window.setTimeout(() => gatePassword?.focus(), 60);
-  }
-
-  const brandLink = document.querySelector('.brand');
-  if (brandLink) {
-    brandLink.addEventListener('click', (event) => {
-      gateClicks += 1;
-      window.clearTimeout(gateTimer);
-      gateTimer = window.setTimeout(() => {
-        gateClicks = 0;
-      }, 2500);
-      if (gateClicks < 5) return;
-      gateClicks = 0;
-      event.preventDefault();
-      openGate();
-    });
-  }
-
-  if (editorGate) {
-    editorGate.addEventListener('click', (event) => {
-      if (event.target === editorGate) closeGate();
-    });
-    editorGate.querySelectorAll('[data-gate="close"]').forEach((button) => {
-      button.addEventListener('click', closeGate);
-    });
-  }
-
-  if (gateForm) {
-    gateForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const password = gatePassword ? gatePassword.value : '';
-      if (!password) return;
-
-      const submit = gateForm.querySelector('button[type="submit"]');
-      if (submit) submit.disabled = true;
-
-      try {
-        const response = await fetch('/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({ password }),
-        });
-        if (response.ok) {
-          window.location.href = '/admin';
-          return;
-        }
-        if (gateError) {
-          gateError.textContent = 'Неверный пароль';
-          gateError.classList.add('is-visible');
-        }
-      } catch {
-        if (gateError) {
-          gateError.textContent = 'Нет связи с сервером';
-          gateError.classList.add('is-visible');
-        }
-      }
-
-      if (submit) submit.disabled = false;
-      gatePassword?.select();
-    });
-  }
-
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (editorGate?.classList.contains('open')) closeGate();
-    else if (modalBackdrop?.classList.contains('open')) closeModal();
+    if (modalBackdrop?.classList.contains('open')) closeModal();
     else if (listOverlay?.classList.contains('open')) closeListOverlay();
   });
 
